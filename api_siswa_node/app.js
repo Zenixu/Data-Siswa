@@ -67,3 +67,14 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server jalan di port ${PORT}`);
 });
+
+//Get Jenis Catatan Bedasarkan Tipe
+app.get("/jenis_catatan/:tipe", (req, res) => {
+  const { tipe } = req.params;
+
+  const sql = "SELECT * FROM jenis_catatan WHERE tipe = ?";
+  db.query(sql, [tipe], (err, results) => {
+    if (err) return res.status(500).send(err);
+    res.json(results);
+  })
+})
