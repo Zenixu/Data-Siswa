@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/siswa.dart';
+import '../models/jenis_catatan.dart';
 
 class ApiService {
   // Ganti sesuai kondisi kamu
@@ -46,5 +47,15 @@ class ApiService {
     if (response.statusCode != 200) {
       throw Exception('Gagal menghapus data');
     }
+  }
+
+  // GET jenis catatan berdasarkan tipe
+  static Future<List<JenisCatatan>> getJenisCatatan(String tipe) async {
+    final response = await http.get(Uri.parse('$baseUrl/jenis_catatan/$tipe'));
+    if (response.statusCode == 200) {
+      List data = jsonDecode(response.body);
+      return data.map((e) => JenisCatatan.fromJson(e)).toList();
+    }
+    throw Exception('Gagal mengambil data jenis catatan');
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/siswa.dart';
 import '../services/api_service.dart';
 import 'form_screen.dart';
+import 'jenis_pelanggaran_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -100,6 +101,48 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(
+                color: Color(0xFF2563EB),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(Icons.admin_panel_settings, color: Colors.white, size: 48),
+                  SizedBox(height: 12),
+                  Text(
+                    'Menu Utama',
+                    style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.school, color: Color(0xFF2563EB)),
+              title: const Text('Data Siswa'),
+              onTap: () {
+                Navigator.pop(context); // Tutup drawer
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.warning_amber_rounded, color: Colors.red),
+              title: const Text('Jenis Pelanggaran'),
+              onTap: () {
+                Navigator.pop(context); // Tutup drawer
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const JenisPelanggaranScreen()),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
       appBar: AppBar(
         title: const Text(
           'Data Siswa',
